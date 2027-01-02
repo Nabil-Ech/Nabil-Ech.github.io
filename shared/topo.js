@@ -71,15 +71,27 @@
     const nodeEls = {};
     data.nodes.forEach(n => {
       const z = data.zones[n.zone] || { color: "#888" };
-      const g = el("g", { class: "topo-node", transform: `translate(${n.x - W / 2},${n.y - H / 2})`, tabindex: 0, "data-id": n.id }, gNodes);
-      const box = el("rect", { width: W, height: H, rx: 10, class: "box" }, g);
-      el("rect", { width: 4, height: H - 16, x: 6, y: 8, rx: 2, fill: z.color }, g);
-      el("path", { d: ICONS[n.kind] || ICONS.server, transform: "translate(16,14)", class: "icon" }, g);
-      const t = el("text", { x: 38, y: 27, class: "lbl" }, g);
-      t.textContent = n.label;
-      // size the box to the label once fonts are ready
-      const fit = () => { const w = Math.max(W, Math.ceil(t.getComputedTextLength()) + 50); box.setAttribute("width", w); g.setAttribute("transform", `translate(${n.x - w / 2},${n.y - H / 2})`); };
-      fit(); if (document.fonts) document.fonts.ready.then(fit);
+      let g;
+      if (opts && opts.tiles) {
+        // tile mode: a big icon square with the label under it (used where the map is shown small)
+        const T = 66;
+        g = el("g", { class: "topo-node tile", transform: `translate(${n.x - T / 2},${n.y - T / 2 - 8})`, tabindex: 0, "data-id": n.id }, gNodes);
+        el("rect", { width: T, height: T, rx: 16, class: "box" }, g);
+        el("rect", { width: T - 28, height: 4, x: 14, y: 6, rx: 2, fill: z.color }, g);
+        el("path", { d: ICONS[n.kind] || ICONS.server, transform: `translate(${(T - 38) / 2},${(T - 38) / 2 + 3}) scale(2.4)`, class: "icon" }, g);
+        const t = el("text", { x: T / 2, y: T + 19, class: "lbl", "text-anchor": "middle" }, g);
+        t.textContent = n.label;
+      } else {
+        g = el("g", { class: "topo-node", transform: `translate(${n.x - W / 2},${n.y - H / 2})`, tabindex: 0, "data-id": n.id }, gNodes);
+        const box = el("rect", { width: W, height: H, rx: 10, class: "box" }, g);
+        el("rect", { width: 4, height: H - 16, x: 6, y: 8, rx: 2, fill: z.color }, g);
+        el("path", { d: ICONS[n.kind] || ICONS.server, transform: "translate(16,14)", class: "icon" }, g);
+        const t = el("text", { x: 38, y: 27, class: "lbl" }, g);
+        t.textContent = n.label;
+        // size the box to the label once fonts are ready
+        const fit = () => { const w = Math.max(W, Math.ceil(t.getComputedTextLength()) + 50); box.setAttribute("width", w); g.setAttribute("transform", `translate(${n.x - w / 2},${n.y - H / 2})`); };
+        fit(); if (document.fonts) document.fonts.ready.then(fit);
+      }
       nodeEls[n.id] = g;
       g.addEventListener("mousemove", e => showTip(e, nodeTip(n)));
       g.addEventListener("mouseleave", hideTip);
@@ -178,7 +190,16 @@
       scenarios: data.scenarios,
       highlight(zones) {
         const on = zones && zones.length;
-        data.nodes.forEach(n => nodeEls[n.id].classList.toggle("dim", !!on && !zones.includes(n.zone) && !zones.includes(n.id)));
+        data.nodes.forEach(n => {
+          const hit = !!on && (zones.includes(n.zone) || zones.includes(n.id));
+          nodeEls[n.id].classList.toggle("dim", !!on && !hit);
+          nodeEls[n.id].classList.toggle("focus", hit);
+        });
+        // light the cables between two highlighted devices
+        Object.values(linkEls).forEach(({ l, line }) => {
+          const a = byId[l.a], b = byId[l.b], inZ = n => zones && (zones.includes(n.zone) || zones.includes(n.id));
+          line.classList.toggle("focus", !!on && inZ(a) && inZ(b));
+        });
       },
       cut(id) {
         cut.has(id) ? cut.delete(id) : cut.add(id);
@@ -229,6 +250,10 @@
 .topo-node.blocked .box{stroke:var(--bad);stroke-width:3;animation:toposhake .4s}
 .topo-node.down{opacity:.35}.topo-node.down .box{stroke:var(--bad);stroke-dasharray:4 4}
 .topo-node.dim{opacity:.18}
+.topo-node.tile .lbl{font-size:16px}
+.topo-node.tile .icon{stroke-width:.75}
+.topo-node.focus .box{stroke:var(--a);stroke-width:2.5;filter:drop-shadow(0 0 10px var(--a))}
+.topo-link .wire.focus{stroke:var(--a);stroke-width:3}
 @keyframes toposhake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .pk{pointer-events:none;fill:var(--a);filter:drop-shadow(0 0 6px var(--a))}.pk.dead{fill:var(--bad);filter:drop-shadow(0 0 8px var(--bad))}
 .topo-tip{position:absolute;left:0;top:0;max-width:280px;padding:12px 14px;border-radius:12px;background:var(--topo-tip-bg,rgba(20,20,22,.92));color:var(--topo-tip-text,#f5f5f7);font-size:13px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .15s;backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}

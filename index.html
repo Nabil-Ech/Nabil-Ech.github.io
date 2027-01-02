@@ -52,12 +52,14 @@ section{padding:120px 0}
 .tabs{display:flex;gap:10px;justify-content:center;margin:40px 0 28px;flex-wrap:wrap}
 .tabs button{font:500 14px inherit;font-family:inherit;color:var(--text);background:#1d1d1f;border:0;border-radius:980px;padding:9px 18px;cursor:pointer;transition:.2s}
 .tabs button.on{background:#f5f5f7;color:#000}
-.hl-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(22px,calc((100vw - 1040px)/2));scrollbar-width:none}
-.hl-track::-webkit-scrollbar{display:none}
-.hl{flex:0 0 min(860px,86vw);height:520px;border-radius:28px;scroll-snap-align:center;position:relative;overflow:hidden;background:var(--card);padding:44px;display:flex;flex-direction:column;justify-content:flex-end}
-.hl h3{font-size:clamp(28px,3.4vw,44px);max-width:520px;line-height:1.1}
-.hl p{color:var(--muted);font-size:19px;margin-top:12px;max-width:520px}
-.hl .big{position:absolute;top:36px;left:44px;font-size:clamp(90px,14vw,180px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.hl-scroll{padding:0;position:relative}
+.hl-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:44px}
+.hl-track{display:flex;gap:22px;padding:0 max(22px,calc((100vw - 860px)/2));will-change:transform}
+.hl .btn{position:relative;align-self:flex-start;margin-top:22px;padding:11px 22px;font-size:16px}
+.hl{flex:0 0 min(860px,86vw);height:min(540px,66vh);border-radius:28px;position:relative;overflow:hidden;background:var(--card);padding:44px;display:flex;flex-direction:column;justify-content:flex-end}
+.hl h3{font-size:clamp(24px,min(3.4vw,4.8vh),44px);max-width:520px;line-height:1.1}
+.hl p{color:var(--muted);font-size:clamp(15px,2.3vh,19px);margin-top:12px;max-width:520px}
+.hl .big{position:absolute;top:32px;left:44px;font-size:clamp(70px,min(14vw,17vh),180px);font-weight:800;letter-spacing:-.05em;line-height:1}
 .hl .glow{position:absolute;inset:auto -20% -40% auto;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(80px);opacity:.55}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px;border-top:1px solid var(--line);padding-top:40px}
@@ -66,13 +68,13 @@ section{padding:120px 0}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
 /* experience */
 .xp{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:60px}
-.xp .yr{position:sticky;top:90px;align-self:start;font-size:44px;font-weight:700;color:#424245;letter-spacing:-.03em}
+.xp .yr{position:sticky;top:90px;align-self:start;font-size:40px;transition:opacity .25s;font-weight:700;color:#424245;letter-spacing:-.03em}
 .xp-item{padding:32px 0;border-bottom:1px solid var(--line)}
 .xp-item h3{font-size:28px}.xp-item .co{color:var(--muted);font-size:17px;margin:4px 0 14px}
 .xp-item p{color:#c7c7cc;font-size:17px;line-height:1.55;max-width:640px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips span{font-size:13px;color:#d2d2d7;border:1px solid #3a3a3e;border-radius:980px;padding:5px 12px}
-@media(max-width:760px){.xp{grid-template-columns:1fr}.xp .yr{position:static}}
+@media(max-width:760px){.xp{grid-template-columns:1fr}.xp .yr{display:none}}
 /* certs */
 .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
 .cert{position:relative;border-radius:24px;padding:32px;background:var(--card);overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
@@ -100,15 +102,16 @@ footer h2{color:var(--text);font-size:48px;margin-bottom:18px}
 .page{display:none}.page.on{display:block}
 .acme-hero{padding:150px 0 60px;text-align:center}
 .topo-card{border-radius:28px;background:#0e0e10;border:1px solid #1f1f22;padding:22px;margin-top:40px;
-  --topo-node:#1c1c1f;--topo-stroke:#333338;--topo-text:#f5f5f7;--topo-link:#3a3a40;--topo-accent:#2997ff;--topo-font:Inter,system-ui;--topo-mono:"JetBrains Mono",monospace}
+  --topo-node:#222226;--topo-stroke:#4c4c54;--topo-text:#f5f5f7;--topo-link:#5a5a64;--topo-accent:#2997ff;--topo-font:Inter,system-ui;--topo-mono:"JetBrains Mono",monospace}
 .scen{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 .scen button{font:500 14px Inter,system-ui;color:var(--text);background:#1d1d1f;border:1px solid #2c2c30;border-radius:980px;padding:10px 18px;cursor:pointer;transition:.2s}
 .scen button:hover{background:#2997ff;border-color:#2997ff}
 .scen button.ghost{background:transparent;color:var(--muted)}
 .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
-.story{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;margin-top:40px}
+.story{display:grid;grid-template-columns:2fr 1fr;gap:50px;margin-top:40px}
 .story .pin{position:sticky;top:80px;align-self:start;border-radius:24px;background:#0e0e10;border:1px solid #1f1f22;padding:14px;
   --topo-node:#1c1c1f;--topo-stroke:#333338;--topo-text:#f5f5f7;--topo-link:#3a3a40;--topo-accent:#2997ff;--topo-font:Inter,system-ui}
+.story .topo-node.dim{opacity:.38}
 .step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
 .step.on{opacity:1}
 .step .num{color:var(--blue);font-weight:600;font-size:15px}
@@ -236,24 +239,32 @@ footer h2{color:var(--text);font-size:48px;margin-bottom:18px}
       <div class="links"><a href="#acme">See the homelab ›</a><a href="#home" data-go="contact">Download my CV ›</a></div>
       <div class="chev">Drag the globe · Scroll to watch it change ↓</div>
     </div>
-    <div class="cap3" data-r=".16,.34"><div class="eyebrow">01 · Design</div><h2>Every packet has <span class="grad">a path.</span></h2><p>Zones, VLANs, redundancy — drawn before the first cable.</p></div>
-    <div class="cap3" data-r=".38,.54"><div class="eyebrow">02 · Secure</div><h2>Nothing passes <span class="grad">by default.</span></h2><p>Firewalls, VPN, 802.1X, PKI, Active Directory.</p></div>
-    <div class="cap3" data-r=".58,.74"><div class="eyebrow">03 · Test</div><h2>Every rule has <span class="grad">a test.</span></h2><p>Robot Framework, Python and Bash — automatically.</p></div>
-    <div class="cap3" data-r=".78,1.01"><div class="eyebrow">04 · Prove</div><h2>Then I break it. <span class="grad">It recovers.</span></h2><p>Failover tests, root cause analysis, patches qualified.</p></div>
+    <div class="cap3" data-r=".16,.34"><div class="eyebrow">01 · Design</div><h2>10 VLANs, <span class="grad">one plan.</span></h2><p>Zones, addressing, redundancy — drawn before the first cable.</p></div>
+    <div class="cap3" data-r=".38,.54"><div class="eyebrow">02 · Secure</div><h2>Every flow goes <span class="grad">through the firewall.</span></h2><p>Default deny. VPN, 802.1X, PKI, Active Directory.</p></div>
+    <div class="cap3" data-r=".58,.74"><div class="eyebrow">03 · Test</div><h2>200+ <span class="grad">automated checks.</span></h2><p>Every allowed and blocked flow, tested with Robot Framework, Python and Bash.</p></div>
+    <div class="cap3" data-r=".78,1.01"><div class="eyebrow">04 · Prove</div><h2>Cable cut. <span class="grad">Back in 3 seconds.</span></h2><p>Failover tests, root cause analysis, patches qualified.</p></div>
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
   </div></div>
 
-  <section id="about"><div class="wrap">
-    <h2 class="sec-t rv">Get the highlights.</h2>
-  </div>
-    <div class="tabs rv" id="tabs"></div>
+  <section id="lab"><div class="wrap">
+    <h2 class="sec-t rv">The homelab.</h2>
+    <div class="projs">
+      <a class="proj wide rv" href="#acme"><div class="art" id="proj-art"></div>
+        <div class="body"><h3>Homelab — a 250-person company network, built from zero</h3><p>OPNsense firewall, segmented zones, Arista switching with LACP, Active Directory, VPN, DMZ — and a test script for every allowed and blocked flow. Hover every device.</p><span class="more">Explore it ›</span></div></a>
+    </div>
+  </div></section>
+
+  <section id="about" class="hl-scroll"><div class="hl-pin">
+    <div class="wrap"><h2 class="sec-t">Get the highlights.</h2></div>
+    <div class="tabs" id="tabs"></div>
     <div class="hl-track" id="track">
       <div class="hl"><div class="big grad">Rail</div><div class="glow" style="background:#2997ff"></div><h3>The router behind every train-to-ground link.</h3><p>Validation and in-service support of the critical onboard router on metros, trams, regional and high-speed trains: VLANs, Wi-Fi 6, 4G/5G multi-SIM, VPN.</p></div>
-      <div class="hl"><div class="big">250</div><div class="glow" style="background:#a970ff"></div><h3>A whole company network, built from scratch.</h3><p>Firewall, segmented zones, two-tier switching, Active Directory, VPN, DMZ — designed and tested in my lab.</p></div>
+      <div class="hl"><div class="big">250</div><div class="glow" style="background:#a970ff"></div><h3>A whole company network, built from scratch.</h3><p>Firewall, segmented zones, two-tier switching, Active Directory, VPN, DMZ — designed and tested in my lab.</p><a class="btn" href="#acme">See the homelab ›</a></div>
       <div class="hl"><div class="big grad">20</div><div class="glow" style="background:#ff6bcb"></div><h3>System test suites automated.</h3><p>Robot Framework and Python: a device library with 180+ keywords, benches described in YAML, campaigns reproducible from one bench to another.</p></div>
       <div class="hl"><div class="big">5G</div><div class="glow" style="background:#30d158"></div><h3>A private 5G network, on open source.</h3><p>OpenAirInterface, software-defined radios, USIM cards programmed by hand — and a real smartphone attached.</p></div>
     </div>
-    <div class="wrap">
+  </div></section>
+  <section style="padding-top:20px"><div class="wrap">
       <div class="stats rv">
         <div class="stat"><div class="n" data-count="15">0</div><div class="l">ARM boards emulating a train on my test bench</div></div>
         <div class="stat"><div class="n" data-count="16">0</div><div class="l">train-to-ground service links validated</div></div>
@@ -266,18 +277,18 @@ footer h2{color:var(--text);font-size:48px;margin-bottom:18px}
   <section id="xp"><div class="wrap">
     <h2 class="sec-t rv">Experience.</h2>
     <div class="xp">
-      <div class="yr">2023 —</div>
+      <div class="yr" id="xp-yr">2024 — today</div>
       <div>
-        <div class="xp-item rv"><h3>Network Engineer — Validation &amp; in-service support</h3><div class="co">Rail industry · Villeurbanne · Oct 2024 – today</div>
+        <div class="xp-item rv" data-yr="2024 — today"><h3>Network Engineer — Validation &amp; in-service support</h3><div class="co">Rail industry · Villeurbanne · Oct 2024 – today</div>
           <p>Validation and MCO/MCS of the critical onboard router that carries all train-to-ground traffic: signalling, supervision, CCTV, VoIP, maintenance. I designed and run a physical integration bench (Cisco and HP switches, Cisco WLC and APs, RF attenuators, 15 ARM boards emulating the train), validate failover (VRRP, multi-SIM, SSID), 802.1X with RADIUS over LDAPS, OpenVPN and PKI enrolment, and handle customer tickets: reproduce field issues, find the root cause, qualify the patch.</p>
           <div class="chips"><span>VLAN · STP · LACP</span><span>VRRP</span><span>QoS</span><span>802.1X · RADIUS</span><span>OpenVPN · PKI</span><span>Wi-Fi 6 · 4G/5G</span><span>FRMCS</span><span>Robot Framework</span><span>Wireshark</span></div></div>
-        <div class="xp-item rv"><h3>Engineering intern — V&amp;V test automation</h3><div class="co">Rail industry · Rennes · Apr – Sep 2024</div>
+        <div class="xp-item rv" data-yr="2024"><h3>Engineering intern — V&amp;V test automation</h3><div class="co">Rail industry · Rennes · Apr – Sep 2024</div>
           <p>Built and industrialised the team’s test automation framework: object-oriented design (factory / facade), every bench device described in YAML and driven by its own Python library. Wrote a 2,300-line library with 180+ Robot Framework keywords, extended the router library by 1,500 lines, and automated 20 system test suites (NTP, TRDP, routing).</p>
           <div class="chips"><span>Python</span><span>Robot Framework</span><span>REST API</span><span>YAML</span><span>Git</span></div></div>
-        <div class="xp-item rv"><h3>Engineering project — private 5G NSA network</h3><div class="co">XLIM laboratory · ENSIL-ENSCI, Limoges · Sep 2023 – Apr 2024</div>
+        <div class="xp-item rv" data-yr="2023 — 24"><h3>Engineering project — private 5G NSA network</h3><div class="co">XLIM laboratory · ENSIL-ENSCI, Limoges · Sep 2023 – Apr 2024</div>
           <p>Deployed a private 5G Non-Standalone network on OpenAirInterface (4G eNodeB anchor + 5G gNodeB, EPC core) with USRP B210 radios; programmed USIM cards, provisioned subscribers and attached a 5G smartphone.</p>
           <div class="chips"><span>5G NSA</span><span>OpenAirInterface</span><span>SDR</span><span>Linux</span></div></div>
-        <div class="xp-item rv"><h3>Intern — network automation with NETCONF/YANG</h3><div class="co">Universidad de Cantabria · Santander, Spain · May – Jul 2023</div>
+        <div class="xp-item rv" data-yr="2023"><h3>Intern — network automation with NETCONF/YANG</h3><div class="co">Universidad de Cantabria · Santander, Spain · May – Jul 2023</div>
           <p>Multi-site Cisco CSR 1000v topology in GNS3, configured from Python over NETCONF/YANG (lock / validate / commit), plus an automatic VLSM allocator that deploys the addressing plan and DHCP pools on its own.</p>
           <div class="chips"><span>NETCONF</span><span>YANG</span><span>Python · ncclient</span><span>Cisco IOS XE</span></div></div>
       </div>
@@ -307,8 +318,6 @@ footer h2{color:var(--text);font-size:48px;margin-bottom:18px}
   <section id="projects"><div class="wrap">
     <h2 class="sec-t rv">Projects.</h2>
     <div class="projs">
-      <a class="proj wide rv" href="#acme"><div class="art" id="proj-art"></div>
-        <div class="body"><h3>Homelab — a 250-person company network, built from zero</h3><p>OPNsense firewall, segmented zones, Arista switching with LACP, Active Directory, VPN, DMZ — and a test script for every allowed and blocked flow. Hover every device.</p><span class="more">Explore it ›</span></div></a>
       <a class="proj rv" href="https://github.com/Nabil-Ech/OAI_Open_Cells_USIM_5G" target="_blank" rel="noopener"><div class="art" style="background:radial-gradient(circle at 30% 40%,#30d15855,transparent 60%),#111"></div>
         <div class="body"><h3>Private 5G network</h3><p>OpenAirInterface, USRP radios, programmed USIM cards, a real phone attached.</p><span class="more">View on GitHub ›</span></div></a>
       <a class="proj rv" href="https://github.com/Nabil-Ech/NETCONF" target="_blank" rel="noopener"><div class="art" style="background:radial-gradient(circle at 70% 60%,#ff6bcb55,transparent 60%),#111"></div>
@@ -374,6 +383,7 @@ function route(){
   window.scrollTo(0, 0);
   if (p === "acme" && !mainTopo) initAcme();
   if (p === "home" && !artTopo) { artTopo = Topo.mount(document.getElementById("proj-art")); }
+  if (p === "home" && window.hlLayout) requestAnimationFrame(hlLayout);
   observe();
 }
 document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
@@ -404,24 +414,46 @@ function countUp(el){
   requestAnimationFrame(f);
 }
 
-// ---------- highlight tabs
-const track = document.getElementById("track"), tabs = document.getElementById("tabs");
+// ---------- highlights: scrolling down moves the 4 cards sideways (pinned section)
+const track = document.getElementById("track"), tabs = document.getElementById("tabs"), hlSec = document.getElementById("about");
+const cards = [...track.children];
+let hlX = [];   // translateX that centres each card
+function hlLayout(){
+  hlX = cards.map(c => c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2);
+  hlSec.style.height = innerHeight + (hlX[hlX.length - 1] - hlX[0]) * 1.2 + "px";
+  hlScroll();
+}
+function hlScroll(){
+  if (!hlX.length) return;
+  const r = hlSec.getBoundingClientRect(), span = hlSec.offsetHeight - innerHeight;
+  const q = Math.min(1, Math.max(0, -r.top / span)) * (cards.length - 1);
+  const i = Math.min(cards.length - 2, Math.floor(q)), f = q - i;
+  track.style.transform = `translateX(${-(hlX[i] + (hlX[i + 1] - hlX[i]) * f)}px)`;
+  [...tabs.children].forEach((b, k) => b.classList.toggle("on", k === Math.round(q)));
+}
 ["Rail networks","The lab","Automation","5G"].forEach((t, i) => {
   const b = document.createElement("button"); b.textContent = t; if (!i) b.classList.add("on");
-  b.onclick = () => track.children[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  b.onclick = () => scrollTo({ top: hlSec.offsetTop + (hlSec.offsetHeight - innerHeight) * i / (cards.length - 1) + 1, behavior: "smooth" });
   tabs.appendChild(b);
 });
-track.addEventListener("scroll", () => {
-  const mid = track.scrollLeft + track.clientWidth / 2;
-  [...track.children].forEach((c, i) => tabs.children[i].classList.toggle("on", Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < c.offsetWidth / 2));
-});
+addEventListener("scroll", hlScroll, { passive: true });
+addEventListener("resize", hlLayout);
+addEventListener("load", hlLayout); hlLayout();
+
+// ---------- experience: the pinned year shows the dates of the job in the middle of the screen
+const xpYr = document.getElementById("xp-yr");
+const xpIo = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || xpYr.textContent === e.target.dataset.yr) return;
+  xpYr.style.opacity = 0; setTimeout(() => { xpYr.textContent = e.target.dataset.yr; xpYr.style.opacity = 1; }, 200);
+}), { rootMargin: "-45% 0px -45% 0px" });
+document.querySelectorAll(".xp-item[data-yr]").forEach(x => xpIo.observe(x));
 
 // ---------- cert glow follows the mouse
 document.querySelectorAll(".cert").forEach(c => c.addEventListener("mousemove", e => {
   const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
 }));
 
-// ---------- hero: particles morph globe -> topology -> padlock -> ping trace -> check mark as you scroll
+// ---------- hero: particles morph globe -> topology -> padlock -> test checklist -> check mark as you scroll
 (function(){
   const cv = document.getElementById("gl"), scene = document.getElementById("scene"), intro = document.getElementById("intro");
   const caps = [...scene.querySelectorAll(".cap3")], dots = [...document.querySelectorAll("#dots i")];
@@ -467,15 +499,19 @@ document.querySelectorAll(".cert").forEach(c => c.addEventListener("mousemove", 
     if (k < 18) return V(rnd(-.06, .06), rnd(-1.05, -.6), .14);
     return V(rnd(-1.15, 1.15), rnd(-1.5, .15), rnd(-.12, .12));                                                                                              // body fill
   });
-  // 3 · ping trace (heartbeat)
-  const beat = x => { const m = ((x + 3) % 2) - 1; return Math.abs(m) < .06 ? 1.5 * (1 - Math.abs(m) / .06) : Math.abs(m - .14) < .05 ? -.55 * (1 - Math.abs(m - .14) / .05) : Math.abs(m + .25) < .12 ? .22 * Math.cos((m + .25) / .12 * Math.PI / 2) : 0; };
-  const trace = fill(i => { if (i % 6 === 0) { return V(rnd(-3, 3), (Math.round(rnd(-2, 2)) * .6) + rnd(-.01, .01), -.4); }  // faint grid lines
-    const x = rnd(-3, 3); return V(x, beat(x) + rnd(-.03, .03), rnd(-.05, .05)); });
+  // 3 · test checklist: 4 test cases, a box + a result bar each, the box gets ticked
+  const ROWS = [1.2, .4, -.4, -1.2], BX = -1.9, BH = .26, BAR = [1.9, 1.15, 1.6, .85];
+  const boxEdges = r => { const y = ROWS[r]; return [[V(BX - BH, y - BH, 0), V(BX + BH, y - BH, 0)], [V(BX + BH, y - BH, 0), V(BX + BH, y + BH, 0)], [V(BX + BH, y + BH, 0), V(BX - BH, y + BH, 0)], [V(BX - BH, y + BH, 0), V(BX - BH, y - BH, 0)]]; };
+  const tickSegs = r => { const y = ROWS[r]; const a = V(BX - .15, y + .01, 0), b = V(BX - .04, y - .12, 0), c = V(BX + .17, y + .16, 0); return [[a, b], [b, c]]; };
+  const checklist = fill(i => { const r = i % 4, k = (i >> 2) % 10;
+    if (k < 3) return onSeg(...boxEdges(r)[Math.random() * 4 | 0], .03);                           // box
+    if (k < 5) return onSeg(...tickSegs(r)[Math.random() < .35 ? 0 : 1], .035);                          // tick
+    return onSeg(V(-1.4, ROWS[r], 0), V(BAR[r], ROWS[r], 0), .05); });             // result bar
   // 4 · check mark in a ring
   const P1 = V(-.85, -.05, 0), P2 = V(-.25, -.7, 0), P3 = V(.95, .75, 0);
   const check = fill(i => i % 5 < 2 ? (a => V(Math.cos(a) * 1.65 + rnd(-.04, .04), Math.sin(a) * 1.65 + rnd(-.04, .04), rnd(-.08, .08)))(rnd(0, TAU))
                               : (Math.random() < .35 ? onSeg(P1, P2, .09) : onSeg(P2, P3, .09)));
-  const SHAPES = [globe, topo, lock, trace, check];
+  const SHAPES = [globe, topo, lock, checklist, check];
   const COLORS = [[0xf5f5f7, 0x9fc9ff], [0x2997ff, 0xf5f5f7], [0xa970ff, 0xf5f5f7], [0xff6bcb, 0xf5f5f7], [0x30d158, 0xf5f5f7]].map(([a, b]) => [new THREE.Color(a), new THREE.Color(b)]);
   const mix = fill(() => Math.random());                       // per-particle colour mix
   const delay = Array.from({ length: N }, () => Math.random()); // staggered morph
@@ -495,8 +531,8 @@ document.querySelectorAll(".cert").forEach(c => c.addEventListener("mousemove", 
   // per-shape line overlays that fade in when the shape is formed
   function lines(list, color){ const m = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0 }); const o = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(list), m); G.add(o); return m; }
   const gl0 = []; globe.forEach((a, i) => { if (i % 3) return; let best = null, bd = 1e9; for (let j = 0; j < N; j += 7) { const d = a.distanceToSquared(globe[j]); if (d > 0 && d < bd) { bd = d; best = globe[j]; } } if (best && bd < .2) gl0.push(a, best); });
-  const L = [lines(gl0, 0x34405c), lines(edges.flat(), 0x2997ff), lines([], 0), lines((() => { const o = []; for (let x = -3; x < 3; x += .02) o.push(V(x, beat(x), 0), V(x + .02, beat(x + .02), 0)); return o; })(), 0xff6bcb), lines([], 0)];
-  // packets: along globe arcs, along topology links, and a bright dot running on the ping trace
+  const L = [lines(gl0, 0x34405c), lines(edges.flat(), 0x2997ff), lines([], 0), lines([0, 1, 2, 3].flatMap(r => [...boxEdges(r), ...tickSegs(r)].flat()), 0xff6bcb), lines([], 0)];
+  // packets: along globe arcs, along topology links, and a dot running each test in turn
   const ARC = [0x2997ff, 0xa970ff, 0xff6bcb], arcs = [];
   for (let k = 0; k < 18; k++) { const a = globe[Math.random() * N | 0], b = globe[Math.random() * N | 0]; if (a.distanceTo(b) < 1.3) { k--; continue; }
     const c = new THREE.QuadraticBezierCurve3(a, a.clone().add(b).multiplyScalar(.5).normalize().multiplyScalar(2.1 + a.distanceTo(b) * .42), b);
@@ -543,7 +579,7 @@ document.querySelectorAll(".cert").forEach(c => c.addEventListener("mousemove", 
     L[0].opacity = w[0] * .5; L[1].opacity = w[1] * .45; L[3].opacity = w[3] * .35;
     arcs.forEach(a => { a.t = (a.t + a.s) % 1; a.m.position.copy(a.c.getPoint(a.t)); a.m.material.opacity = w[0]; a.lm.opacity = w[0] * .3; });
     lpk.forEach(l => { l.t = (l.t + l.s) % 1; l.m.position.lerpVectors(l.e[0], l.e[1], l.t); l.m.material.opacity = w[1]; });
-    const rx = ((t * .9) % 6) - 3; runner.position.set(rx, beat(rx), .05); runner.material.opacity = w[3];
+    const tr = (t * .6) % 4, row = tr | 0; runner.position.set(lerp(-1.4, BAR[row], tr - row), ROWS[row], .05); runner.material.opacity = w[3];
     pMat.size = mobile ? .07 : .055;
     // rotation: the globe spins, flat shapes just sway
     const gw = k === 0 ? 1 - m : 0;
@@ -572,7 +608,7 @@ function initAcme(){
   side.insertBefore(r, log);
   // phone: start the map scrolled to its middle
   const tc = document.querySelector(".lab .topo-card"); requestAnimationFrame(() => tc.scrollLeft = (tc.scrollWidth - tc.clientWidth) / 2);
-  storyTopo = Topo.mount(document.getElementById("topo-story"));
+  storyTopo = Topo.mount(document.getElementById("topo-story"), { tiles: true });
   const sio = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { document.querySelectorAll(".step").forEach(s => s.classList.remove("on")); e.target.classList.add("on"); storyTopo.highlight(e.target.dataset.zones.split(",")); }
   }), { rootMargin: "-45% 0px -45% 0px" });
